@@ -1,0 +1,138 @@
+# quote id (line of evidence/corpus.jsonl, from 0) | condition -> demands ; ...
+# Encoded by hand. "!" negates. Ids not listed have no comparable claim (or are not advice).
+0 | -> ruleInClaudeMd shareClaudeMd
+15 | -> documentDecisions
+18 | largeInstructions -> splitRules
+19 | domainRules -> pathScopedRules
+23 | -> shortClaudeMd
+30 | mustRemember -> ruleInClaudeMd
+31 | repeatedInstruction -> ruleInClaudeMd
+33 | -> shareClaudeMd
+38 | -> ruleInClaudeMd
+42 | claudeMdDropped -> compact
+56 | -> shortClaudeMd
+57 | domainRules -> shortClaudeMd pathScopedRules
+58 | -> shortClaudeMd
+59 | repeatedInstruction -> ruleInClaudeMd
+60 | claudeDeviates -> ruleInClaudeMd
+62 | mustRemember -> ruleInClaudeMd
+72 | highContext -> compact
+77 | complexTask -> freshSession
+85 | compaction -> compact
+86 | highContext -> compact
+87 | -> secondReview verify
+103 | switchingTask !relatedTask -> freshSession
+104 | betweenPhases -> resetContext
+106 | everyFewMessages -> compact
+112 | switchingTask !relatedTask -> clear
+114 | compaction -> compact
+115 | compaction -> compact optimizeCost
+116 | compactNotEnough -> clear freshSession
+118 | confusedContext -> compact
+123 | switchingTask -> clear
+126 | -> runInSubagent featureAgents
+129 | review -> secondReview
+139 | parallel -> parallelAgents worktrees
+148 | mustNeverBreak -> useHook
+155 | isolatedEnvironment -> skipPermissions
+164 | onlyConclusionNeeded -> runInSubagent
+169 | -> !secretsInRepo
+171 | -> !secretsInRepo
+200 | -> !coAuthorLine
+207 | -> !pasteLargeFiles
+209 | -> smallPR
+215 | -> !pasteLargeFiles
+256 | -> !verboseOutput
+293 | architecturalDecision -> useOpus ; !architecturalDecision -> !useOpus
+297 | !corpusOutgrown -> !rag ; corpusOutgrown -> rag
+304 | earlyStage -> !optimizeCost
+311 | -> !secretsInRepo
+316 | -> monitorCost
+317 | !reasonForOpus !architecturalDecision -> !useOpus optimizeCost
+320 | -> !secretsInRepo
+354 | permissionPrompts -> allowlist !skipPermissions
+355 | -> verify !disableChecks
+388 | isolatedEnvironment -> skipPermissions ; !isolatedEnvironment -> !skipPermissions
+391 | !isolatedEnvironment -> !skipPermissions
+392 | -> !secretsInRepo
+393 | permissionPrompts -> allowlist
+396 | -> !extendedPlanning outputEarly
+399 | -> planMode
+401 | !isolatedEnvironment -> !skipPermissions
+413 | -> modelPerPhase
+416 | -> monitorCost
+424 | infraChange -> planMode
+425 | infraChange -> planMode
+427 | complexTask -> planMode
+428 | complexTask -> planMode
+431 | -> planMode
+432 | newFeature -> planMode
+434 | complexTask -> planMode
+449 | longRunning -> handoffSummary freshSession
+450 | -> planMode
+451 | -> planMode
+452 | -> planMode extendedPlanning
+459 | -> exploreFirst
+463 | onlyConclusionNeeded -> runInSubagent
+485 | -> specificPrompt
+487 | claudeDeviates -> ruleInClaudeMd
+488 | -> exploreFirst
+489 | -> smallPR
+490 | -> shortClaudeMd
+495 | -> commitOften
+496 | -> specificPrompt
+497 | -> reviewDiff
+512 | -> specificPrompt
+529 | thirdPartyCode -> reviewThirdParty
+531 | -> !secretsInRepo
+537 | authoringSkill -> testSkill
+549 | permissionPrompts -> allowlist
+553 | -> fastHooks
+558 | authoringSkill -> triggerDescription
+559 | authoringSkill -> singlePurposeSkill
+560 | authoringSkill -> testSkill
+562 | authoringSkill -> triggerDescription
+563 | authoringSkill -> shortSkill
+564 | -> formatHook
+568 | workflow -> useCommand
+570 | workflow -> useCommand packageWorkflow
+571 | -> denyDangerousTools
+582 | authoringSkill -> secondReview
+584 | -> verify
+604 | claudeDeviates -> useHook
+605 | wantsToLearn -> verboseOutput
+618 | -> !secretsInRepo
+638 | simpleTask -> !parallelAgents
+640 | independent -> parallelAgents
+649 | !independent -> !parallelAgents
+661 | independent -> parallelAgents ; !independent -> !parallelAgents
+662 | simpleTask -> !parallelAgents ; !independent -> !parallelAgents
+664 | -> featureAgents !generalRoleAgents
+666 | -> featureAgents
+680 | onlyConclusionNeeded -> runInSubagent ; needsBackAndForth -> !runInSubagent
+682 | parallel -> worktrees
+691 | architecturalDecision -> ultrathink
+701 | -> testsFirst
+710 | -> testsFirst
+720 | -> !amendPushed !disableChecks
+722 | thirdPartyCode -> reviewThirdParty
+723 | simpleTask -> useHaiku optimizeCost
+724 | -> specificPrompt
+725 | -> reviewDiff
+726 | bugfix -> verify
+727 | bugfix -> verify
+730 | -> reviewDiff
+734 | thirdPartyCode -> reviewThirdParty
+736 | permissionPrompts -> !broadAllowPatterns
+759 | -> verify
+773 | bugfix -> verify testsFirst
+776 | -> citeSources
+777 | -> verify
+778 | -> testsFirst
+781 | -> verify
+782 | -> verify
+783 | -> verify reviewDiff
+785 | bugfix -> delegateFix !prescribeSteps
+786 | -> verify
+788 | review -> readOnlyAgents
+794 | thirdPartyCode -> reviewThirdParty
