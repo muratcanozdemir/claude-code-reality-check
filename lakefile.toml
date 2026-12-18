@@ -1,0 +1,5 @@
+name = "claude-code-formal"
+defaultTargets = ["ClaudeCode"]
+
+[[lean_lib]]
+name = "ClaudeCode"

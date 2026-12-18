@@ -1,0 +1,514 @@
+{
+ "repo": "https://github.com/shanraisshan/claude-code-best-practice",
+ "commit": "8836a5356a709518c3b9b90090ae453f8e73ce82",
+ "claims": [
+  {
+   "lean": "ClaudeCode.All.t217",
+   "line": 217,
+   "line_sha256": "3c4632bbc2aedff39d7ab44419d91742189b2cf48fe5db2d47c079824bbf6caa",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t218",
+   "line": 218,
+   "line_sha256": "5fa8daaf4709f7ca400d7362d847c8d6c982005f7dbcbe2c4d268c5f8e658629",
+   "evidence": "not assessed",
+   "judgement": "redoing the fix is read as keeping the failed attempt in context"
+  },
+  {
+   "lean": "ClaudeCode.All.t219",
+   "line": 219,
+   "line_sha256": "27fe9836b842e40f28072466b440783cd6735b00b5824598f2167a8e644cdd13",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t225",
+   "line": 225,
+   "line_sha256": "d7e8ebc6f944550f38c2a46d24caca92d9548648135e9ad1cad20c53b133f13d",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t226",
+   "line": 226,
+   "line_sha256": "39a022a82764806f15a599484830ae453d969ee169910ce955e450b5b34265f9",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t227",
+   "line": 227,
+   "line_sha256": "e9601add52c8588b11c593bb4d210595c4715c14ad912716a5e0f244e0549074",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t228",
+   "line": 228,
+   "line_sha256": "fed40e64b8da4fe3cae231949e83d22e5412e5b9e1e06492d7ed7f71e1b544b1",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t229",
+   "line": 229,
+   "line_sha256": "8b662cecbfd81cd8dfec1952eb37fd4e0ab04cccd3488999726cbf2a3c40f06c",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t230",
+   "line": 230,
+   "line_sha256": "354ec46666932c3d54366ef1f016f79ea7308a2d742ce41b546e7b59df2ba241",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t231",
+   "line": 231,
+   "line_sha256": "8625acff095a13d905734780794c11191ee60dc55e2d855612f1d24110671ae5",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t237",
+   "line": 237,
+   "line_sha256": "c60980e1faf429139b2eabed7c3ff88d1b48ee3f76c468994985037899219e29",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t238",
+   "line": 238,
+   "line_sha256": "45bfd9c15b0b0c59736e91cee51a8fa14127660cea7a1178d9760b4b85094d62",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t239",
+   "line": 239,
+   "line_sha256": "716528dcbab2ebd1aabc13fd503eed97816856751ea527c904c61df775640a0f",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t240",
+   "line": 240,
+   "line_sha256": "170c53822a4e53e0a0018da8313e8ff92bd9e77e50d6e05fd0a5f4e4dbd5258f",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t241",
+   "line": 241,
+   "line_sha256": "fb9c76c8a30a42ba713fd0451173d8de801f3bbde3576bc8eabccf861782497f",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t247",
+   "line": 247,
+   "line_sha256": "472b6a45b9120e05d7feb5447a1961a17205887aeedfb4d81757ee79df585e3d",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t248",
+   "line": 248,
+   "line_sha256": "4833ac20a37325157cbaee77b12d8cee184205fb3aa17841f4367db45f8a71cd",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t249",
+   "line": 249,
+   "line_sha256": "cd48abcc400cd462cb6dda02f31968a806f04b6faede4373cb4a0329bc5a963a",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t250",
+   "line": 250,
+   "line_sha256": "e34998d29fdc01f24ed252d4b983b881bc440b963e37681429d102458e4dfaa7",
+   "evidence": "not assessed",
+   "judgement": "choosing one of compact or clear is read as not choosing the other"
+  },
+  {
+   "lean": "ClaudeCode.All.t251",
+   "line": 251,
+   "line_sha256": "1d462ad16ac137ab5beb060a85bd76f6e06c835edac2d57111fed67c71b8765d",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t252",
+   "line": 252,
+   "line_sha256": "68b26aa1f5d6bfa0ad50863aa9f8d5ffe5a180afc03ed5bfa92d22642b292948",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t258",
+   "line": 258,
+   "line_sha256": "d65125e8f23f089c202954e3a3c6f28ba3e0a644948641c82194eb5f2aaa8eb4",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t259",
+   "line": 259,
+   "line_sha256": "618deebd29092513b7b0ffa5a40e78a39cf586c0bcbc47d069764969bd1874ac",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t260",
+   "line": 260,
+   "line_sha256": "464881eddc2e1d5280a7cd8320e8724d80ca445797ad06222739b9221b22df87",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t261",
+   "line": 261,
+   "line_sha256": "6e750428466835f781e0b22c04d62ba01834185ad4ea1a9368388e2660058e67",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t262",
+   "line": 262,
+   "line_sha256": "a9b85ab2053c057b96623de6e1628f4a399768128f2affd3997ed7ee371e4753",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t263",
+   "line": 263,
+   "line_sha256": "24518bdb0081216846dec4d36189ec472a579c290bbd69dc7efaaf1fb2aadbd1",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t264",
+   "line": 264,
+   "line_sha256": "aea5ab33aa32f6e94ec68c332e1d3ebb2ce02193fb863d329a610275d36978e0",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t265",
+   "line": 265,
+   "line_sha256": "59274a5453969cccc685bb20d7e1b44ac3fd3157d6d601daaf3cca66eaf54fc0",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t271",
+   "line": 271,
+   "line_sha256": "e46dd3fa1dfba8a193c9fa9c4688a653e32a6c2ec66414c9cf49c46d551c7c5a",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t272",
+   "line": 272,
+   "line_sha256": "74409d53565a6c42bbb92904b638faa3bf26b6747761f78b207e0de9caf16533",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t273",
+   "line": 273,
+   "line_sha256": "ac8a805f1d8a8eb2aaf5508aac5a3102dc1807ef4a082dba40a688f5ca52a1d8",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t274",
+   "line": 274,
+   "line_sha256": "ef55318fbd9732d45c443499fc2be37bfc0587385217029d4c6049a75cf6d875",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t280",
+   "line": 280,
+   "line_sha256": "7be28645d6c7f6c9e06234b8606f6310fbccdc4f540d3bdad6766c47eec9bcb3",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t281",
+   "line": 281,
+   "line_sha256": "3a3a13596e55c6ace00159aa560fc923413b93433b21390542d6cd81f0646c03",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t282",
+   "line": 282,
+   "line_sha256": "4018cea6e77a32effeb6125232e7aa4c5be8f8b60001b198b03d232a22861a44",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t288",
+   "line": 288,
+   "line_sha256": "204e0d8bb7164a33445c471242f3a87467467f0434cbb50a0be0dc898ea7f8f7",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t289",
+   "line": 289,
+   "line_sha256": "1abb1b9c5a836da55d92ed5c6afc46a76d075e0bf577f43e67a62f941e7cd251",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t290",
+   "line": 290,
+   "line_sha256": "3688e05a798da3cdcb6434783d532f48e6c190f01b4f496f8fe95827e36b88bf",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t291",
+   "line": 291,
+   "line_sha256": "e527a2e1df96108cb0666cd11b5cbc07ac9b8a7b7d6fd19fc26f936ed07d0279",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t292",
+   "line": 292,
+   "line_sha256": "9627aeae17f8c120004d3f84290b960d35aa0c3fd6785f7ea04a3017b53a2e21",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t293",
+   "line": 293,
+   "line_sha256": "e8e7088867392324ccfb1144445d328c2bb7e2c889e2820fa5333dec36cead6e",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t294",
+   "line": 294,
+   "line_sha256": "3f1a31c57b3d6071feba247fc153e72d2d4f9ccc7b7f8af212c2fedf428acda0",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t295",
+   "line": 295,
+   "line_sha256": "19dd20f066e8931d435cc6a9be66e6c82726f3fc113409512b346695a7869a20",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t296",
+   "line": 296,
+   "line_sha256": "3243a121a0a4bb36cbabfab7e2dd709f68b4c051d535b7690aa9a36af9b65a72",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t302",
+   "line": 302,
+   "line_sha256": "440c9198f7ab8a0da51c97b0089b682db9e9a3dcd82ae2d89bc7a3620ae3c7c6",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t303",
+   "line": 303,
+   "line_sha256": "68752ffda01c343f5a5038f73395e454da15b6aea14348265921234f0cc16849",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t304",
+   "line": 304,
+   "line_sha256": "2724d920e17e2afffd0ef1c9013b3e5086c0e196febf15603553c52f240927ab",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t305",
+   "line": 305,
+   "line_sha256": "9a6dfa2e3608d198820ec1ebe99b6d7c48eeb0e7137f363a75dcb40e87cdd151",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t306",
+   "line": 306,
+   "line_sha256": "605a8178fa0dbcc6f8f08dcc9b247d31d39fe91d1c4ea4af93e68680a2623416",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t312",
+   "line": 312,
+   "line_sha256": "6a79f75def2e7537cebbb8d8b111a1279af766f24e34a8b917c08e21f5b1127a",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t313",
+   "line": 313,
+   "line_sha256": "9fc266271cd23c7e7f7f220686157a097dee3978bd5bb908442ba25c72cb3236",
+   "evidence": "not assessed",
+   "judgement": "wanting to see reasoning is read as watching intermediate work"
+  },
+  {
+   "lean": "ClaudeCode.All.t314",
+   "line": 314,
+   "line_sha256": "0f1be02fc33daf0e5d254c7a72ec4b7ab48b7f26a1ca2b2bafaaab465c7bea24",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t315",
+   "line": 315,
+   "line_sha256": "c06d43866cd35a3964df7c64ec135d02e1dfb3cf36580e30b8660210007d14b8",
+   "evidence": "not assessed",
+   "judgement": "focus mode is read as not watching intermediate work"
+  },
+  {
+   "lean": "ClaudeCode.All.t316",
+   "line": 316,
+   "line_sha256": "86dcd85725e989bbed977c9411812648692b2bb30a88e3fdeab16e7bfd6a1c71",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t322",
+   "line": 322,
+   "line_sha256": "a861618000d0daed578189aa1cae93ac725acaaa8904ec848b3e3518c34b2507",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t323",
+   "line": 323,
+   "line_sha256": "97740326987e2d2730c5067459b736773d928f26d2280eafa285a314351c694a",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t324",
+   "line": 324,
+   "line_sha256": "9545ac55fe835459a8c3baadd93d625aa0fb012e949bdd827fe06c7ee4f678e2",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t325",
+   "line": 325,
+   "line_sha256": "71b89c01cbcab81365fb5fda17920810d49fab319ae55798d37ee63612e0db96",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t326",
+   "line": 326,
+   "line_sha256": "b4b12373a42bc7fc6d2b4a4b8a834e9ca0e566b6a1b9043dc2aaf5e53f4c1420",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t327",
+   "line": 327,
+   "line_sha256": "568c8d0a6100db543173a4ff7453df8e304b5e953ce162624a29a0d59bf89f2b",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t328",
+   "line": 328,
+   "line_sha256": "22573d1e5f9cf56bbad47040fd169637704e52c9335779d5c48d6a0afbc8bb62",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t329",
+   "line": 329,
+   "line_sha256": "07f13925d6b2a9f6bd53942bc7ba100661c510195a0ad7f0006ab2d649096bb2",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t330",
+   "line": 330,
+   "line_sha256": "8e2f038ba45c7bd6a51c728da0633ef76530f03bd3e2c3ccbc92aa0d963ff0ac",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t336",
+   "line": 336,
+   "line_sha256": "92b9f05164bd1ce793f99625d6f6a0dffbdc3633f871c4ec689ace92447b81ee",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t337",
+   "line": 337,
+   "line_sha256": "b1ce89b67f696de7d29601556893d02169f168526e795dc7b827d1fb3e8346db",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t338",
+   "line": 338,
+   "line_sha256": "f3c61fd23eb6d48febde72b21fef5758cf52a0b1e6baf2cabf4cdc0958db0cfa",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t339",
+   "line": 339,
+   "line_sha256": "9a8a8ed84df17624ea38a284951747df16e6bcb01773e8d467672e9e72fbc762",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t340",
+   "line": 340,
+   "line_sha256": "b22d7bf243f5873024f9a8a1b759f68091a725248e3da8b34717c2a632ba9042",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t346",
+   "line": 346,
+   "line_sha256": "3944495cbb167e77bcef35be64f3129601a5bd36ef2810d12cda9c4f63c8ebe0",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t347",
+   "line": 347,
+   "line_sha256": "e5c3e9959fb08ba1ec743e84d42d257001737544afba5618a5d3483bacb7c7c6",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t348",
+   "line": 348,
+   "line_sha256": "aeedcfa0ecd86f6cca12546fdd7efe0878ed885a105498d8ca5dc07bbbf9a273",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t349",
+   "line": 349,
+   "line_sha256": "739373c0691f5bc6d966aad729a786557b607e0ce27ee791c347133256ec4987",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t350",
+   "line": 350,
+   "line_sha256": "d9b768582e0a8aa2cb100865f24b1cd985e9c33583029d50c8b9727f883ab994",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t351",
+   "line": 351,
+   "line_sha256": "83f91b4ffd18b23c66a0e9fd1f7aac124f08c9d6921b6caf6b217aefd1fc53e5",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t357",
+   "line": 357,
+   "line_sha256": "1e0f342d150994ab994f3dd9069904d505e942384db3523bc02cea8da37fd852",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t358",
+   "line": 358,
+   "line_sha256": "08782ff862b87cab3655011639e588abe324ce3ba17bfa25c8e24557b08ebd2b",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t359",
+   "line": 359,
+   "line_sha256": "521613c9568adb499fe6fcf206ed01eda161d7432027486bf306e118a991267b",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t360",
+   "line": 360,
+   "line_sha256": "90045423937ec7191ae3a24ff8d136546c14dbeb394a5204f6af593ee7679710",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t361",
+   "line": 361,
+   "line_sha256": "ee90d0b98aebc643f4e0dad5bb1f2d36e6098cdc1579bc3706f31d70b1738966",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t367",
+   "line": 367,
+   "line_sha256": "9e96c9ba3e3401b712fc219c5abc9991c6536d75e94ed027e8dec1de3af46a35",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t368",
+   "line": 368,
+   "line_sha256": "d7c6ed6cab8fe0c6d07118b495575238e0138591283ad6d06e0571942a89a7b4",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t374",
+   "line": 374,
+   "line_sha256": "6d64a43c4ee21d4478419e7e6b1d31db8a945bc5a42159d73695fbf2eaf4f7ec",
+   "evidence": "not assessed"
+  },
+  {
+   "lean": "ClaudeCode.All.t375",
+   "line": 375,
+   "line_sha256": "035b999a2241881045238ff7009456736abba6cf28284c3fcc9072aef9d69b89",
+   "evidence": "not assessed"
+  }
+ ]
+}

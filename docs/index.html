@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whether agents care about the instructions humans give them</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e2e2de;--s1:#257de0;--s2:#f47230;--bad:#ec4647;--good:#008a17;--code:#f1f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--s1:#338ced;--s2:#e76624;--bad:#eb6263;--good:#0aac23;--code:#101010}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1180px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,46px);margin:0;line-height:1.1}h1 em{font-style:normal;color:var(--bad)}
+h2{font-size:20px;margin:36px 0 10px}a{color:var(--s1)}
+.muted{color:var(--ink2);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 36px;margin:18px 0}
+.stats b{display:block;font-size:30px;line-height:1.2}.stats span{color:var(--ink2);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+.edge{fill:none;stroke:var(--ink2);stroke-width:1.2;opacity:.14}.edge.on{stroke:var(--bad);opacity:.75;stroke-width:2}
+.edge.sel{stroke:var(--bad);opacity:1;stroke-width:4.5}.edge.dim{opacity:.04}
+.hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer}
+.node{cursor:pointer;outline:none}.node circle{stroke:var(--surface);stroke-width:2}.node text{font-size:11px;fill:var(--ink2)}
+.node.sel text{fill:var(--ink);font-weight:700}.node:focus-visible circle{stroke:var(--ink)}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button,button.tool,select{font:inherit;font-size:13px;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chips button[aria-pressed=true],button.tool[aria-pressed=true]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.quote{border-left:4px solid var(--s1);padding:6px 10px;margin:8px 0;background:var(--code);border-radius:0 8px 8px 0}.quote.other{border-color:var(--s2)}
+.verdict{font-weight:700;font-size:18px}.verdict.bad{color:var(--bad)}.verdict.good{color:var(--good)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:13px}
+pre{background:var(--code);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace;overflow-wrap:normal}
+.kw{color:var(--s1);font-weight:700}.tac{color:var(--good);font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+select{border-radius:8px;width:100%;margin-bottom:8px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:20px 0}
+.tabs button{font:inherit;font-weight:700;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s1)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) minmax(0,2.2fr);gap:8px;align-items:center;width:100%;background:none;border:0;border-radius:6px;color:inherit;font:inherit;font-size:13px;padding:2px 4px;cursor:pointer;text-align:left}
+.row:hover,.row[aria-pressed=true]{background:color-mix(in srgb,var(--s1) 12%,transparent)}
+.neg{display:flex;justify-content:flex-end;align-items:center;gap:5px}.pos{display:flex;align-items:center;gap:5px}
+.fill{height:13px;min-width:0}.neg .fill{background:var(--s2);border-radius:4px 0 0 4px}.pos .fill{background:var(--s1);border-radius:0 4px 4px 0}
+.neg span,.pos span{color:var(--ink2);font-variant-numeric:tabular-nums}.mid{text-align:center}.mid.hot{color:var(--bad);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Whether agents care about the instructions humans give them</h1>
+<p class="muted">What the instructions ask, and where they clash. No agent was run, so this does not show whether any agent obeys them.</p>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="tab-users" aria-controls="panel" aria-selected="true">From users</button>
+<button type="button" role="tab" id="tab-instructions" aria-controls="panel" aria-selected="false">From agent instructions</button>
+</div>
+<div id="panel" role="tabpanel" aria-labelledby="tab-users">
+<div class="stats" id="mstats"></div>
+<p class="muted"><span class="key" style="background:var(--s2);margin-left:0"></span>“don't”<span class="key" style="background:var(--s1)"></span>“do” · number of claims · <b style="color:var(--bad)">✕</b> the two sides clash · encoded by rule, not read one by one</p>
+<div class="split"><div class="card" id="rows"></div><div class="card" id="detail" aria-live="polite"></div></div>
+</div>
+<div id="hand">
+<h2>Checked by hand: tips and quotes written for readers</h2>
+<div class="stats" id="stats"></div>
+<h2>Every line is a theorem</h2>
+<div class="chips" id="flags" aria-label="Conditions"></div>
+<p><button class="tool" id="all" type="button" aria-pressed="false">Light up all</button>
+<button class="tool" id="reset" type="button">Reset</button> <span class="muted" id="count" aria-live="polite"></span></p>
+<div class="split">
+  <div class="card">
+    <svg id="graph" viewBox="-370 -370 740 740" role="group" aria-label="Graph of clashing tips"></svg>
+    <div class="muted"><span class="key" style="background:var(--s1)"></span>original tip<span class="key" style="background:var(--s2)"></span>other project · click a dot or a line</div>
+  </div>
+  <div class="card" id="proof" aria-live="polite"></div>
+</div>
+
+<h2>Can a charitable reading save it?</h2>
+<div class="card">
+  <p class="muted">README L230 (detailed specs at handoff) against L231 (prototyping in place of specs)</p>
+  <div class="steps" id="steps"></div>
+  <div id="step" aria-live="polite"></div>
+</div>
+
+<h2>Test any two</h2>
+<div class="card">
+  <select id="pa" aria-label="First tip"></select><select id="pb" aria-label="Second tip"></select>
+  <div id="verdict" aria-live="polite"></div>
+</div>
+
+</div>
+<p class="muted">Source text is not republished: descriptions are our encodings, and each link opens the original line. Encodings are ours; Lean proves what follows from it, not what the author meant or whether a tip works.
+<a href="https://github.com/muratcanozdemir/claude-code-reality-check">Code and data</a> ·
+<a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/THIRD_PARTY.md">licences</a> · snapshot 18 Dec 2026</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const svg=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+const words=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').toLowerCase();
+const plain=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\*\*|`/g,'');
+const short=(s,n)=>s.length>n?s.slice(0,n).trimEnd()+'…':s;
+const REPO='https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/';
+const code=text=>{const p=el('pre');for(const part of text.split(/(\btheorem\b|\bby\b|\bdecide\b)/))
+  p.append(part==='decide'?el('span',part,'tac'):part==='theorem'||part==='by'?el('span',part,'kw'):part);return p};
+const ext=(text,url)=>{const a=el('a',text+' ↗');a.href=url;a.rel='noopener';return a};
+
+function tabs({positions,clashes}){
+  let kind='users',open=null;
+  const signed=(a,v)=>(v?'':'do not ')+words(a);
+  function render(){
+    const acts={};
+    positions.forEach((p,k)=>{if(!p[kind].n)return;for(const [a,v] of p.demands){const x=acts[a]??={a,yes:0,no:0,at:[],hot:[]};x[v?'yes':'no']+=p[kind].n;x.at.push(k)}});
+    for(const c of clashes)if(positions[c.a][kind].n&&positions[c.b][kind].n)for(const a of c.actions)acts[a]?.hot.push(c);
+    const all=Object.values(acts).sort((a,b)=>!!b.hot.length-!!a.hot.length||(b.yes+b.no)-(a.yes+a.no));
+    const hot=all.filter(x=>x.hot.length),shown=[...hot,...all.filter(x=>!x.hot.length).slice(0,14)];
+    const total=positions.reduce((n,p)=>n+p[kind].n,0),pairs=new Set(all.flatMap(x=>x.hot)).size;
+    $('mstats').replaceChildren(...[[total.toLocaleString('en'),'claims'],[all.length,'things asked for'],[hot.length,'of them disputed'],[pairs,'clashes proved in Lean']].map(([v,t])=>{const d=el('div');d.append(el('b',v),el('span',t));return d}));
+    const max=Math.max(...shown.map(x=>Math.max(x.yes,x.no)));
+    if(!shown.some(x=>x.a===open))open=shown[0].a;
+    $('rows').replaceChildren(...shown.map(x=>{const r=el('button',null,'row');r.type='button';r.setAttribute('aria-pressed',x.a===open);
+      const half=(cls,n)=>{const d=el('div',null,cls),f=el('div',null,'fill');f.style.width=(n?Math.max(2,80*n/max):0)+'%';const t=el('span',n||'');d.append(...(cls==='neg'?[t,f]:[f,t]));return d};
+      r.append(half('neg',x.no),el('div',(x.hot.length?'✕ ':'')+words(x.a),'mid'+(x.hot.length?' hot':'')),half('pos',x.yes));
+      r.onclick=()=>{open=x.a;render()};return r}),el('div','Disputed requests first, then the most common others.','muted'));
+    detail(acts[open]);
+  }
+  function detail(x){
+    const box=$('detail');box.replaceChildren(el('div',(x.hot.length?'✕ Disputed: ':'Undisputed: ')+words(x.a),'verdict '+(x.hot.length?'bad':'good')));
+    for(const [yes,head] of [[true,'“Do” ('+x.yes+')'],[false,'“Don\'t” ('+x.no+')']]){
+      const ks=x.at.filter(k=>positions[k].demands.some(([a,v])=>a===x.a&&v===yes)).sort((a,b)=>positions[b][kind].n-positions[a][kind].n);
+      if(!ks.length)continue;box.append(el('div',head,'muted'));
+      for(const e of ks.flatMap(k=>positions[k][kind].examples).slice(0,2)){const d=el('div',null,'quote'+(yes?'':' other'));d.append(short(plain(e.text),140)+' ',ext(e.repo.split('/')[0],e.url));box.append(d)}
+    }
+    const c=x.hot.slice().sort((a,b)=>Math.min(positions[b.a][kind].n,positions[b.b][kind].n)-Math.min(positions[a.a][kind].n,positions[a.b][kind].n))[0];
+    if(c){const when=[c.a,c.b].flatMap(k=>positions[k].cond.filter(y=>y[1]).map(y=>words(y[0])));
+      const w=el('div');w.append(el('span','Clashes when: ','muted'),...(when.length?[...new Set(when)]:['always']).map(t=>el('span',t,'pill')));
+      const f=el('div',null,'muted');f.append('Checked by the Lean kernel. ',ext('Certificates.lean L'+c.proof.line,REPO+'ClaudeCode/Certificates.lean#L'+c.proof.line));box.append(w,code(c.proof.code),f)}
+    else box.append(el('div','No claim in this tab asks for the opposite.','muted'));
+  }
+  for(const k of ['users','instructions'])$('tab-'+k).onclick=()=>{kind=k;open=null;
+    for(const j of ['users','instructions'])$('tab-'+j).setAttribute('aria-selected',j===k);
+    $('panel').setAttribute('aria-labelledby','tab-'+k);$('hand').hidden=k!=='users';render()};
+  render();
+}
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({items,clashes,flags:nflags,mined})=>{
+  tabs(mined);
+  const NICK={FlorianBruniaux:'Florian',MuhammadUsmanGM:'Usman',wesammustafa:'Wesam'};
+  const label=n=>{if(n<1000)return'L'+n;const o=items[n].source.split('/')[0];return NICK[o]||o};
+  const who=n=>n<1000?'original L'+n:items[n].source.split('/')[0];
+  const quote=n=>{const d=el('div',null,'quote'+(n<1000?'':' other'));d.append(short(plain(items[n].text),150)+' ',ext(who(n),items[n].url));return d};
+  for(const [v,t] of [[clashes.length,'clashing pairs, one proof each'],['2^'+nflags,'situations each “never clash” covers'],[Object.values(items).filter(i=>i.encoded).length,'tips and quotes encoded'],['0','“sorry” (skipped proofs)']]){
+    const d=el('div');d.append(el('b',v),el('span',t));$('stats').append(d)}
+
+  // graph: nodes on a circle, one curve per clash
+  const nodes=[...new Set(clashes.flatMap(c=>[c.a,c.b]))].sort((a,b)=>a-b),pos={},R=300;
+  nodes.forEach((n,i)=>{const t=2*Math.PI*i/nodes.length-Math.PI/2;pos[n]={x:R*Math.cos(t),y:R*Math.sin(t),deg:t*180/Math.PI}});
+  const g=$('graph'),on=new Set();let lightAll=false,sel=null,focus=null;
+  const path=c=>{const a=pos[c.a],b=pos[c.b];return c.a===c.b?`M${a.x},${a.y}C${a.x*.55-40},${a.y*.55} ${a.x*.55+40},${a.y*.55} ${a.x},${a.y}`
+    :`M${a.x},${a.y}Q${(a.x+b.x)*.12},${(a.y+b.y)*.12} ${b.x},${b.y}`};
+  const edges=clashes.map(c=>{const e=svg('path',{d:path(c),class:'edge'}),h=svg('path',{d:path(c),class:'hit'});
+    h.onclick=()=>{sel=c;focus=null;draw()};const t=svg('title',{});t.textContent=who(c.a)+' vs '+who(c.b);h.append(t);g.append(e);return[c,e,h]});
+  for(const [, ,h] of edges)g.append(h);
+  const dots=nodes.map(n=>{const p=pos[n],k=clashes.filter(c=>c.a===n||c.b===n).length,
+      m=svg('g',{class:'node',tabindex:0,role:'button','aria-label':who(n)+', '+k+' clashes'});
+    const flip=p.x<0,t=svg('text',{transform:`rotate(${flip?p.deg+180:p.deg}) translate(${flip?-(R+14):R+14},0)`,'text-anchor':flip?'end':'start',dy:'.35em'});
+    t.textContent=label(n);const title=svg('title',{});title.textContent=short(plain(items[n].text),120);
+    m.append(title,svg('circle',{cx:p.x,cy:p.y,r:4+Math.sqrt(k)*1.6,fill:n<1000?'var(--s1)':'var(--s2)'}),t);
+    const pick=()=>{focus=n;const mine=clashes.filter(c=>c.a===n||c.b===n);sel=mine[(mine.indexOf(sel)+1)%mine.length];draw()};
+    m.onclick=pick;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};g.append(m);return[n,m]});
+
+  const active=c=>lightAll||c.ways.some(w=>w.cond.every(([f,v])=>on.has(f)===v));
+  function proof(c){
+    const box=$('proof'),w=c.ways.reduce((a,b)=>b.cond.length<a.cond.length?b:a);
+    box.replaceChildren(el('div','✕ Clash','verdict bad'),quote(c.a));
+    if(c.a!==c.b)box.append(quote(c.b));
+    const s=el('div');s.append(el('span','Witness situation: ','muted'));
+    const yes=w.cond.filter(x=>x[1]);(yes.length?yes.map(x=>words(x[0])):['any at all']).forEach(t=>s.append(el('span',t,'pill')));
+    const d=el('div');d.append(el('span','One demands, one forbids: ','muted'),...w.actions.map(a=>el('span',words(a),'pill')));
+    box.append(s,d,code(c.proof.code));
+    const f=el('div',null,'muted');f.append('Checked by the Lean kernel. ',ext('Certificates.lean L'+c.proof.line,REPO+'ClaudeCode/Certificates.lean#L'+c.proof.line));
+    if(focus!=null){const k=clashes.filter(x=>x.a===focus||x.b===focus).length;if(k>1)f.append(' · click '+label(focus)+' again for the next of '+k)}
+    box.append(f);
+  }
+  function draw(){
+    let lit=0;for(const [c,e] of edges){const a=active(c);lit+=a;
+      e.setAttribute('class','edge'+(c===sel?' sel':focus!=null?(c.a===focus||c.b===focus?' on':' dim'):a?' on':''))}
+    for(const [n,m] of dots)m.setAttribute('class','node'+(sel&&(sel.a===n||sel.b===n)?' sel':''));
+    $('count').textContent=lit+' of '+clashes.length+' clashes happen in this situation';
+    $('all').setAttribute('aria-pressed',lightAll);
+    proof(sel);
+  }
+  const freq={};for(const c of clashes)for(const w of c.ways)for(const [f,v] of w.cond)if(v)freq[f]=(freq[f]||0)+1;
+  for(const f of Object.keys(freq).sort((a,b)=>freq[b]-freq[a]||a.localeCompare(b))){const b=el('button',words(f));b.type='button';b.setAttribute('aria-pressed',false);
+    b.onclick=()=>{on.has(f)?on.delete(f):on.add(f);b.setAttribute('aria-pressed',on.has(f));lightAll=false;focus=null;draw()};$('flags').append(b)}
+  $('all').onclick=()=>{lightAll=!lightAll;focus=null;draw()};
+  const first=clashes.find(c=>c.a===230&&c.b===231)||clashes[0];
+  $('reset').onclick=()=>{on.clear();lightAll=false;focus=null;sel=first;document.querySelectorAll('#flags button').forEach(b=>b.setAttribute('aria-pressed',false));draw()};
+  sel=first;draw();
+
+  const steps=[
+    ['Read literally',true,'Clash on every handoff','theorem spec_vs_prototype_literal (s : Situation) :\n    Clash detailedSpec prototypeAlways s ↔ s.handoff = true'],
+    ['Limit prototyping to exploration',true,'Still clashes: exploring and handing off','theorem spec_vs_prototype_half_scoped (s : Situation) :\n    Clash detailedSpec prototypeExploring s ↔\n      s.handoff = true ∧ s.exploratory = true'],
+    ['Limit both',false,'Never clashes','theorem spec_vs_prototype_scoped (s : Situation) :\n    ¬ Clash detailedSpecSettled prototypeExploring s']];
+  const show=i=>{const [,bad,v,t]=steps[i];$('step').replaceChildren(el('p',(bad?'✕ ':'✓ ')+v,'verdict '+(bad?'bad':'good')),code(t));
+    const f=el('div',null,'muted');f.append(ext('Proof in Contradictions.lean',REPO+'ClaudeCode/Contradictions.lean'));$('step').append(f);
+    [...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+  steps.forEach(([name],i)=>{const b=el('button',(i+1)+'. '+name,'tool');b.type='button';b.onclick=()=>show(i);$('steps').append(b)});show(0);
+
+  const enc=Object.keys(items).map(Number).filter(n=>items[n].encoded);
+  for(const id of ['pa','pb'])$(id).append(...enc.map(n=>new Option(who(n)+' · '+short(plain(items[n].text),80),n)));
+  $('pa').value=226;$('pb').value=230;
+  const test=()=>{const [a,b]=[+$('pa').value,+$('pb').value].sort((x,y)=>x-y),c=clashes.find(c=>c.a===a&&c.b===b),v=$('verdict');
+    if(c){const t=el('button','Show the proof above','tool');t.type='button';t.onclick=()=>{sel=c;focus=null;draw();$('proof').scrollIntoView({behavior:'smooth',block:'center'})};
+      v.replaceChildren(el('p','✕ Clash','verdict bad'),code(c.proof.code),t);return}
+    const nm=n=>n<1000?'t'+n:'q'+(n-1000);
+    v.replaceChildren(el('p','✓ No clash in any of the 2^'+nflags+' situations','verdict good'),
+      code('example (s : Situation) : ¬ Clash '+nm(a)+' '+nm(b)+' s :=\n  never_clash _ _ (by decide) s'),
+      el('div','“No clash” means none under this hand encoding.','muted'))};
+  $('pa').onchange=$('pb').onchange=test;test();
+}).catch(e=>{$('stats').textContent='Could not load data.json ('+e.message+'). Serve this folder over HTTP.'});
+</script>
+</body>
+</html>
