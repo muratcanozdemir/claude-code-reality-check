@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whether agents care about the instructions humans give them</title>
+<link rel="stylesheet" href="/theme/v1/tokens.css">
+<link rel="stylesheet" href="/theme/v1/bar.css">
+<script src="/theme/v1/bar.js" defer></script>
 <style>
-:root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e2e2de;--s1:#257de0;--s2:#f47230;--bad:#ec4647;--good:#008a17;--code:#f1f1ee}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--s1:#338ced;--s2:#e76624;--bad:#eb6263;--good:#0aac23;--code:#101010}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+:root{--bg:var(--color-paper);--surface:var(--color-key-face);--ink:var(--color-ink);--ink2:var(--color-muted);--line:var(--color-rule);--s1:var(--color-accent);--s2:#f47230;--bad:var(--color-error);--good:var(--color-success);--code:var(--color-paper-2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-body);overflow-wrap:anywhere}
 main{max-width:1180px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:var(--font-display);font-weight:var(--display-weight);font-synthesis:none;letter-spacing:var(--tracking-display)}
 h1{font-size:clamp(28px,5vw,46px);margin:0;line-height:1.1}h1 em{font-style:normal;color:var(--bad)}
 h2{font-size:20px;margin:36px 0 10px}a{color:var(--s1)}
 .muted{color:var(--ink2);font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 36px;margin:18px 0}
 .stats b{display:block;font-size:30px;line-height:1.2}.stats span{color:var(--ink2);font-size:13px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:14px}
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 svg{width:100%;height:auto;display:block}
@@ -30,7 +33,7 @@ svg{width:100%;height:auto;display:block}
 .quote{border-left:4px solid var(--s1);padding:6px 10px;margin:8px 0;background:var(--code);border-radius:0 8px 8px 0}.quote.other{border-color:var(--s2)}
 .verdict{font-weight:700;font-size:18px}.verdict.bad{color:var(--bad)}.verdict.good{color:var(--good)}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:13px}
-pre{background:var(--code);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace;overflow-wrap:normal}
+pre{background:var(--code);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto;font:12.5px/1.5 var(--font-outlier);overflow-wrap:normal}
 .kw{color:var(--s1);font-weight:700}.tac{color:var(--good);font-weight:700}
 .steps{display:flex;flex-wrap:wrap;gap:8px}
 select{border-radius:8px;width:100%;margin-bottom:8px}
@@ -41,7 +44,7 @@ select{border-radius:8px;width:100%;margin-bottom:8px}
 .row:hover,.row[aria-pressed=true]{background:color-mix(in srgb,var(--s1) 12%,transparent)}
 .neg{display:flex;justify-content:flex-end;align-items:center;gap:5px}.pos{display:flex;align-items:center;gap:5px}
 .fill{height:13px;min-width:0}.neg .fill{background:var(--s2);border-radius:4px 0 0 4px}.pos .fill{background:var(--s1);border-radius:0 4px 4px 0}
-.neg span,.pos span{color:var(--ink2);font-variant-numeric:tabular-nums}.mid{text-align:center}.mid.hot{color:var(--bad);font-weight:700}
+.neg span,.pos span{white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}.mid{text-align:center}.mid.hot{color:var(--bad);font-weight:700}
 </style>
 </head>
 <body>
