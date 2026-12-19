@@ -73,6 +73,12 @@ uses `native_decide`, which also trusts the Lean compiler.
 "No clash" says little: only about one quote in six has a demand, and two can clash only
 through a shared action.
 
+## Contested practices
+
+`python3 tools/contested.py` ranks the four practices that mined claims take both sides of, after
+reading the lines behind them. Most of the apparent dispute does not survive that.
+Results: [`evidence/contested.md`](evidence/contested.md).
+
 ## The signature
 
 [`ClaudeCode/Signature.lean`](ClaudeCode/Signature.lean) states every formal finding in one
@@ -88,10 +94,15 @@ were clearly misread (one rule responsible for two was then removed), judged by 
 
 ## Dashboard
 
-`python3 tools/dashboard.py` writes `docs/data.json`, which `docs/index.html` reads, and
+`python3 tools/contested.py && python3 tools/dashboard.py` writes `docs/data.json`, which `docs/index.html` reads, and
 [`ClaudeCode/Certificates.lean`](ClaudeCode/Certificates.lean): one kernel-checked theorem per
 clashing pair, each with a witness situation. Run `lake build` afterwards. To view
 locally: `python3 -m http.server -d docs`.
+
+## Check your own CLAUDE.md
+
+[`clashlint/`](clashlint/README.md) is the same check as a command and a GitHub Action.
+Tests: `python3 -m unittest discover tests`.
 
 ## Sources
 
