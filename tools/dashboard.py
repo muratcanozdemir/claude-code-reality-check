@@ -104,7 +104,7 @@ mined = {"clashes": mclashes, "positions": [
 (root / "ClaudeCode/Certificates.lean").write_text("\n".join(lean) + "\nend ClaudeCode.All\n")
 flag_block = re.search(r"inductive Flag\n(.*?)deriving", read("ClaudeCode/AllTips.lean"), re.S).group(1)
 
-data = {"mined": mined, "flags": flag_block.count("|"), "items": items,
+data = {"contested": json.loads(read("evidence/contested.json")), "mined": mined, "flags": flag_block.count("|"), "items": items,
         "clashes": [{"a": a, "b": b, "ways": w, "proof": proofs[a, b]} for (a, b), w in sorted(computed.items())]}
 (root / "docs").mkdir(exist_ok=True)
 (root / "docs/data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

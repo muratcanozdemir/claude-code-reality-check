@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-md-clash"
+version = "0.1.0"
+description = "Find instructions in CLAUDE.md that ask for opposite things"
+requires-python = ">=3.10"
+readme = "clashlint/README.md"
+
+[project.scripts]
+claude-md-clash = "clashlint.lint:main"
+
+[tool.setuptools]
+packages = ["clashlint"]

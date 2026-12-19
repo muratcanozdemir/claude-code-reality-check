@@ -1,0 +1,25 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover tests
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q . && /tmp/v/bin/claude-md-clash --no-fail tests/fixtures/clash.md
+      - name: Generated files are current
+        run: python3 tools/contested.py && python3 tools/dashboard.py && git diff --exit-code
+      - uses: ./
+        with:
+          paths: tests/fixtures/clash.md
+          fail-on-clash: "false"
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
