@@ -1,0 +1,134 @@
+[
+ {
+  "action": "runInSubagent",
+  "do": {
+   "claims": 134,
+   "repos": 85,
+   "reviewed": false,
+   "advice": 17,
+   "instruction": 73
+  },
+  "dont": {
+   "claims": 29,
+   "repos": 21,
+   "reviewed": true,
+   "advice": 0,
+   "instruction": 21,
+   "general": 7,
+   "scoped": 22,
+   "misread": 0,
+   "generalRepos": 6,
+   "examples": [
+    "https://github.com/CloudAI-X/claude-workflow-v2/blob/3b5a89ec1c106dd387e372aec073f9401336382a/agents/orchestrator.md?plain=1#L53",
+    "https://github.com/Piebald-AI/claude-code-system-prompts/blob/0dae322439915f415fa1f8194dddb5b9539ce3fe/system-prompts/system-prompt-subagent-delegation-restraint.md?plain=1#L10",
+    "https://github.com/Piebald-AI/claude-code-system-prompts/blob/0dae322439915f415fa1f8194dddb5b9539ce3fe/system-prompts/system-prompt-subagent-delegation-restraint.md?plain=1#L12"
+   ]
+  },
+  "bothSides": 5,
+  "raw": 21,
+  "score": 6
+ },
+ {
+  "action": "skipPermissions",
+  "do": {
+   "claims": 6,
+   "repos": 5,
+   "reviewed": true,
+   "advice": 4,
+   "instruction": 1,
+   "general": 4,
+   "scoped": 1,
+   "misread": 1,
+   "generalRepos": 3,
+   "examples": [
+    "https://github.com/OriNachum/claude-code-guide/blob/4c14cb13dfc98edfb4eb60a032c5cda087442662/skills/ask/references/intermediate/github-actions.md?plain=1#L209",
+    "https://github.com/luongnv89/claude-howto/blob/c537d312bff407d0cc914e5f91bbf11806c4e93e/10-cli/README.md?plain=1#L1141",
+    "https://github.com/rbah31/claude-code-workflow/blob/9f2946c7763b43219081ba90f0be47bc4a4b5b42/docs/WORKFLOW.md?plain=1#L673"
+   ]
+  },
+  "dont": {
+   "claims": 3,
+   "repos": 3,
+   "reviewed": true,
+   "advice": 0,
+   "instruction": 3,
+   "general": 1,
+   "scoped": 2,
+   "misread": 0,
+   "generalRepos": 1,
+   "examples": [
+    "https://github.com/war851/AI-Governance-Architecture/blob/8da91f1e19fa8b999ac0001cf5c4b24b196d39b9/docs/claude-code-configuration-guide.md?plain=1#L701"
+   ]
+  },
+  "bothSides": 0,
+  "raw": 3,
+  "score": 1
+ },
+ {
+  "action": "parallelAgents",
+  "do": {
+   "claims": 11,
+   "repos": 8,
+   "reviewed": true,
+   "advice": 3,
+   "instruction": 5,
+   "general": 2,
+   "scoped": 6,
+   "misread": 3,
+   "generalRepos": 2,
+   "examples": [
+    "https://github.com/abhayla/claude-best-practices/blob/392d01cdaee2982fb39433d211028461666b32e3/docs/claude-references/best-practices.md?plain=1#L437",
+    "https://github.com/foreveryh/claude-code-best-practices/blob/d8064953ae891020caf84a75a267c522066ba965/content/sources/best-practices-cal-rueb.md?plain=1#L64"
+   ]
+  },
+  "dont": {
+   "claims": 30,
+   "repos": 27,
+   "reviewed": true,
+   "advice": 6,
+   "instruction": 21,
+   "general": 0,
+   "scoped": 30,
+   "misread": 0,
+   "generalRepos": 0,
+   "examples": []
+  },
+  "bothSides": 1,
+  "raw": 8,
+  "score": 0
+ },
+ {
+  "action": "writtenSpec",
+  "do": {
+   "claims": 7,
+   "repos": 6,
+   "reviewed": true,
+   "advice": 2,
+   "instruction": 4,
+   "general": 7,
+   "scoped": 0,
+   "misread": 0,
+   "generalRepos": 6,
+   "examples": [
+    "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/e403971f36c78cac1e22ce270be03865b9492c96/guide/workflows/README.md?plain=1#L64",
+    "https://github.com/TerminalSkills/skills/blob/7e76370418c652bea0e656b351cdc1644b446fee/skills/spec-driven-dev/SKILL.md?plain=1#L4",
+    "https://github.com/ao92265/claude-code-playbook/blob/f2bcb9ca2d7d52e15cdf59c7ddaace4287e31c2e/docs/anti-patterns.md?plain=1#L238"
+   ]
+  },
+  "dont": {
+   "claims": 2,
+   "repos": 2,
+   "reviewed": true,
+   "advice": 0,
+   "instruction": 2,
+   "general": 0,
+   "scoped": 0,
+   "misread": 2,
+   "generalRepos": 0,
+   "examples": []
+  },
+  "bothSides": 0,
+  "raw": 2,
+  "score": 0
+ }
+]

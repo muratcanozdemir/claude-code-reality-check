@@ -42,6 +42,7 @@ select{border-radius:8px;width:100%;margin-bottom:8px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s1)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) minmax(0,2.2fr);gap:8px;align-items:center;width:100%;background:none;border:0;border-radius:6px;color:inherit;font:inherit;font-size:13px;padding:2px 4px;cursor:pointer;text-align:left}
 .row:hover,.row[aria-pressed=true]{background:color-mix(in srgb,var(--s1) 12%,transparent)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line)}
 .neg{display:flex;justify-content:flex-end;align-items:center;gap:5px}.pos{display:flex;align-items:center;gap:5px}
 .fill{height:13px;min-width:0}.neg .fill{background:var(--s2);border-radius:4px 0 0 4px}.pos .fill{background:var(--s1);border-radius:0 4px 4px 0}
 .neg span,.pos span{white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}.mid{text-align:center}.mid.hot{color:var(--bad);font-weight:700}
@@ -57,8 +58,21 @@ select{border-radius:8px;width:100%;margin-bottom:8px}
 </div>
 <div id="panel" role="tabpanel" aria-labelledby="tab-users">
 <div class="stats" id="mstats"></div>
-<p class="muted"><span class="key" style="background:var(--s2);margin-left:0"></span>“don't”<span class="key" style="background:var(--s1)"></span>“do” · number of claims · <b style="color:var(--bad)">✕</b> the two sides clash · encoded by rule, not read one by one</p>
+<p class="muted"><span class="key" style="background:var(--s2);margin-left:0"></span>“don't”<span class="key" style="background:var(--s1)"></span>“do” · number of claims · <b style="color:var(--bad)">✕</b> the two sides clash · encoded by rule, not read one by one. Some disputes do not survive reading: see <a href="#ranking">the reviewed ranking</a></p>
 <div class="split"><div class="card" id="rows"></div><div class="card" id="detail" aria-live="polite"></div></div>
+</div>
+<h2 id="ranking">Most contested practices</h2>
+<div class="card" style="overflow-x:auto"><table id="contested"></table>
+<p class="muted">Repositories matched by rule → left after reading the lines and keeping general advice. Read by one AI reader. <a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/evidence/contested.md">Details</a></p></div>
+<h2>Check your own CLAUDE.md</h2>
+<div class="card">
+<p>The same clash test as a command and a GitHub Action.</p>
+<pre>pipx install git+https://github.com/muratcanozdemir/claude-code-reality-check
+claude-md-clash</pre>
+<pre>- uses: actions/checkout@v7
+- uses: muratcanozdemir/claude-code-reality-check@main   # pin a commit</pre>
+<p class="muted">It understands only short, stock sentences and reports how many lines it read, so “0 clashes” does not mean a file is consistent.
+<a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/clashlint/README.md">Details</a></p>
 </div>
 <div id="hand">
 <h2>Checked by hand: tips and quotes written for readers</h2>
@@ -91,7 +105,7 @@ select{border-radius:8px;width:100%;margin-bottom:8px}
 </div>
 <p class="muted">Source text is not republished: descriptions are our encodings, and each link opens the original line. Encodings are ours; Lean proves what follows from it, not what the author meant or whether a tip works.
 <a href="https://github.com/muratcanozdemir/claude-code-reality-check">Code and data</a> ·
-<a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/THIRD_PARTY.md">licences</a> · snapshot 18 Dec 2026</p>
+<a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/THIRD_PARTY.md">licences</a> · claims snapshot 18 Dec 2026</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -143,8 +157,11 @@ function tabs({positions,clashes}){
   render();
 }
 
-fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({items,clashes,flags:nflags,mined})=>{
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({items,clashes,flags:nflags,mined,contested})=>{
   tabs(mined);
+  const side=s=>s.reviewed?s.repos+' → '+s.generalRepos:s.repos+' (not reviewed)';
+  [['Practice','Do','Don\'t','Smaller side'],...contested.map(r=>[words(r.action),side(r.do),side(r.dont),r.raw+' → '+r.score])]
+    .forEach((row,i)=>{const tr=el('tr');tr.append(...row.map(c=>el(i?'td':'th',c)));$('contested').append(tr)});
   const NICK={FlorianBruniaux:'Florian',MuhammadUsmanGM:'Usman',wesammustafa:'Wesam'};
   const label=n=>{if(n<1000)return'L'+n;const o=items[n].source.split('/')[0];return NICK[o]||o};
   const who=n=>n<1000?'original L'+n:items[n].source.split('/')[0];

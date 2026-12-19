@@ -1,0 +1,17 @@
+name: CLAUDE.md clash check
+description: Flag instructions in CLAUDE.md and AGENTS.md that ask for opposite things
+inputs:
+  paths:
+    description: Files or directories to check, one per line. Default is the instruction files at the repository root.
+    default: ""
+  fail-on-clash:
+    description: Fail the job when there is a clash. With "false" the clashes are only annotated.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CLASH_PATHS: ${{ inputs.paths }}
+        CLASH_FAIL: ${{ inputs.fail-on-clash }}
+      run: python3 -I "$GITHUB_ACTION_PATH/action_entry.py"
