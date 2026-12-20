@@ -1,6 +1,6 @@
 # Claude Code reality check
 
-**[Interactive dashboard](https://muratcanozdemir.github.io/claude-code-reality-check/)**
+**[Interactive dashboard](https://muratcanozdemir.github.io/claude-code-reality-check/)** · [more projects by Murat Can Ozdemir](https://muratcanozdemir.github.io/)
 
 A small Lean 4 check of tips in
 [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice),

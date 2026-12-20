@@ -4,15 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whether agents care about the instructions humans give them</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme/v1/tokens.css">
 <link rel="stylesheet" href="/theme/v1/bar.css">
 <script src="/theme/v1/bar.js" defer></script>
 <style>
 :root{--bg:var(--color-paper);--surface:var(--color-key-face);--ink:var(--color-ink);--ink2:var(--color-muted);--line:var(--color-rule);--s1:var(--color-accent);--s2:#f47230;--bad:var(--color-error);--good:var(--color-success);--code:var(--color-paper-2)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-body);overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-body);overflow-wrap:anywhere}
 main{max-width:1180px;margin:auto;padding:24px 16px 48px}
 h1,h2{font-family:var(--font-display);font-weight:var(--display-weight);font-synthesis:none;letter-spacing:var(--tracking-display)}
-h1{font-size:clamp(28px,5vw,46px);margin:0;line-height:1.1}h1 em{font-style:normal;color:var(--bad)}
+h1{font-size:var(--text-display-s);margin:0 auto;max-width:22ch;line-height:1.1;text-wrap:balance}
+.hero{text-align:center;padding:var(--space-2xl) 16px var(--space-xl);border-bottom:1px solid var(--line);
+ background-image:radial-gradient(ellipse 55% 60% at center,var(--bg) 55%,transparent),radial-gradient(var(--color-glyph-2) 1px,transparent 1.5px);
+ background-size:100% 100%,var(--cell-w) var(--cell-h)}
+.eyebrow{font:600 var(--text-sm) var(--font-display);color:var(--s1);margin:0 0 var(--space-sm)}
+.lead{font-size:var(--text-lead);line-height:1.55;max-width:56ch;margin:var(--space-sm) auto;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);margin:var(--space-lg) 0 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-lg);font:500 var(--text-md) var(--font-display);color:var(--ink);text-decoration:none;background:var(--color-key-face);border:1px solid var(--color-rule-2);border-radius:var(--radius-input);box-shadow:var(--shadow-key)}
+.btn.primary{background:var(--s1);border-color:var(--color-accent-edge);color:var(--color-accent-ink);box-shadow:var(--shadow-key-accent)}
+.btn:active{transform:translateY(3px);box-shadow:var(--shadow-key-press)}
+footer{border-top:1px solid var(--line);background:var(--color-paper-2);padding:var(--space-xl) 16px;color:var(--color-ink-2);font-size:var(--text-sm)}
+footer>*{max-width:1148px;margin-inline:auto}
+.back{font:600 var(--text-lg) var(--font-display);margin-top:var(--space-lg)}.back a{color:inherit}
 h2{font-size:20px;margin:36px 0 10px}a{color:var(--s1)}
 .muted{color:var(--ink2);font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 36px;margin:18px 0}
@@ -49,9 +62,13 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 10px
 </style>
 </head>
 <body>
-<main>
+<header class="hero">
+<p class="eyebrow">Claude Code reality check</p>
 <h1>Whether agents care about the instructions humans give them</h1>
-<p class="muted">What the instructions ask, and where they clash. No agent was run, so this does not show whether any agent obeys them.</p>
+<p class="lead">What the instructions ask, and where they clash. No agent was run, so this does not show whether any agent obeys them.</p>
+<p class="actions"><a class="btn primary" href="#ranking">See the ranking</a><a class="btn" href="#check">Check your CLAUDE.md</a><a class="btn" href="https://github.com/muratcanozdemir/claude-code-reality-check">Code</a></p>
+</header>
+<main>
 <div class="tabs" role="tablist">
 <button type="button" role="tab" id="tab-users" aria-controls="panel" aria-selected="true">From users</button>
 <button type="button" role="tab" id="tab-instructions" aria-controls="panel" aria-selected="false">From agent instructions</button>
@@ -64,7 +81,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 10px
 <h2 id="ranking">Most contested practices</h2>
 <div class="card" style="overflow-x:auto"><table id="contested"></table>
 <p class="muted">Repositories matched by rule → left after reading the lines and keeping general advice. Read by one AI reader. <a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/evidence/contested.md">Details</a></p></div>
-<h2>Check your own CLAUDE.md</h2>
+<h2 id="check">Check your own CLAUDE.md</h2>
 <div class="card">
 <p>The same clash test as a command and a GitHub Action.</p>
 <pre>pipx install git+https://github.com/muratcanozdemir/claude-code-reality-check
@@ -103,10 +120,13 @@ claude-md-clash</pre>
 </div>
 
 </div>
-<p class="muted">Source text is not republished: descriptions are our encodings, and each link opens the original line. Encodings are ours; Lean proves what follows from it, not what the author meant or whether a tip works.
+</main>
+<footer>
+<p>Source text is not republished: descriptions are our encodings, and each link opens the original line. Encodings are ours; Lean proves what follows from it, not what the author meant or whether a tip works.
 <a href="https://github.com/muratcanozdemir/claude-code-reality-check">Code and data</a> ·
 <a href="https://github.com/muratcanozdemir/claude-code-reality-check/blob/main/THIRD_PARTY.md">licences</a> · claims snapshot 18 Dec 2026</p>
-</main>
+<p class="back"><a href="https://muratcanozdemir.github.io/">← More projects by Murat Can Ozdemir</a></p>
+</footer>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
