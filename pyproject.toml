@@ -14,3 +14,4 @@ claude-md-clash = "clashlint.lint:main"
 
 [tool.setuptools]
 packages = ["clashlint"]
+package-data = { clashlint = ["usual.json"] }

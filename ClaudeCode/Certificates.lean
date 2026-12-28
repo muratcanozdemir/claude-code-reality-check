@@ -208,46 +208,28 @@ theorem clash_q661_q662 :
 theorem clash_q680_q680 :
     Clash q680 q680 (only [.needsBackAndForth, .onlyConclusionNeeded]) := by decide
 
-theorem clash_m4_m22 :
-    Clash m4 m22 (only []) := by decide
+theorem clash_m4_m21 :
+    Clash m4 m21 (only []) := by decide
 
-theorem clash_m4_m44 :
-    Clash m4 m44 (only [.complexTask]) := by decide
+theorem clash_m4_m42 :
+    Clash m4 m42 (only [.complexTask]) := by decide
 
-theorem clash_m4_m54 :
-    Clash m4 m54 (only [.onlyConclusionNeeded]) := by decide
+theorem clash_m4_m52 :
+    Clash m4 m52 (only [.onlyConclusionNeeded]) := by decide
 
-theorem clash_m4_m59 :
-    Clash m4 m59 (only [.simpleTask]) := by decide
+theorem clash_m21_m57 :
+    Clash m21 m57 (only [.simpleTask]) := by decide
 
-theorem clash_m4_m64 :
-    Clash m4 m64 (only [.switchingTask]) := by decide
+theorem clash_m39_m54 :
+    Clash m39 m54 (only [.complexTask, .parallel]) := by decide
 
-theorem clash_m6_m25 :
-    Clash m6 m25 (only []) := by decide
+theorem clash_m42_m57 :
+    Clash m42 m57 (only [.complexTask, .simpleTask]) := by decide
 
-theorem clash_m7_m36 :
-    Clash m7 m36 (only []) := by decide
+theorem clash_m52_m57 :
+    Clash m52 m57 (only [.onlyConclusionNeeded, .simpleTask]) := by decide
 
-theorem clash_m22_m58 :
-    Clash m22 m58 (only [.simpleTask]) := by decide
-
-theorem clash_m41_m55 :
-    Clash m41 m55 (only [.complexTask, .parallel]) := by decide
-
-theorem clash_m44_m58 :
-    Clash m44 m58 (only [.complexTask, .simpleTask]) := by decide
-
-theorem clash_m54_m58 :
-    Clash m54 m58 (only [.onlyConclusionNeeded, .simpleTask]) := by decide
-
-theorem clash_m55_m56 :
-    Clash m55 m56 (only [.parallel]) := by decide
-
-theorem clash_m58_m59 :
-    Clash m58 m59 (only [.simpleTask]) := by decide
-
-theorem clash_m58_m64 :
-    Clash m58 m64 (only [.simpleTask, .switchingTask]) := by decide
+theorem clash_m54_m55 :
+    Clash m54 m55 (only [.parallel]) := by decide
 
 end ClaudeCode.All
