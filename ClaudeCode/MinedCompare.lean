@@ -23,7 +23,7 @@ def weighted : List (Nat × Nat × Nat × Nat) :=
 theorem minedClashes_eq : minedClashes =
     [(241, 100004), (272, 100004), (274, 100004), (288, 100004), (100004, 100021), (100004, 100042), (100004, 100052), (250, 100010), (265, 100020), (280, 100021), (100021, 100057), (231, 100034), (250, 100038), (100039, 100054), (265, 100041), (280, 100042), (100042, 100057), (280, 100052), (100052, 100057), (273, 100054), (100054, 100055), (241, 100057), (272, 100057), (274, 100057), (288, 100057), (250, 100059), (250, 100060)] := by native_decide
 
-theorem minedClaimCount : claimPositions.length = 3367 := by
+theorem minedClaimCount : claimPositions.length = 3326 := by
   native_decide
 
 end ClaudeCode.All

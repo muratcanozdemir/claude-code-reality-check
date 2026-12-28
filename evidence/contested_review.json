@@ -6,7 +6,6 @@
 {"action": "parallelAgents", "do": true, "label": "scoped", "url": "https://github.com/b33eep/claude-code-setup/blob/ee7e421234c6cc1e745903b8fc0be5910aabf183/commands/with-advisor.md?plain=1#L61"},
 {"action": "parallelAgents", "do": true, "label": "scoped", "url": "https://github.com/dykyi-roman/awesome-claude-code/blob/7e1fea8899b7994073951dfd1f6a10532ddbb867/agents/ci-coordinator.md?plain=1#L319"},
 {"action": "parallelAgents", "do": true, "label": "general", "url": "https://github.com/foreveryh/claude-code-best-practices/blob/d8064953ae891020caf84a75a267c522066ba965/content/sources/best-practices-cal-rueb.md?plain=1#L64"},
-{"action": "runInSubagent", "do": false, "label": "scoped", "url": "https://github.com/Ali-expandings/wise-men/blob/64bdc9118ec57efa41585ed032d014bbe6b81fe3/SKILL.md?plain=1#L261"},
 {"action": "runInSubagent", "do": false, "label": "scoped", "url": "https://github.com/HangYu8123/HarnessFlow/blob/aa9f74c44a2f9833bffd68e9cc6167ea11f83f03/_lib/subagent_contract.md?plain=1#L64"},
 {"action": "runInSubagent", "do": false, "label": "scoped", "url": "https://github.com/Piebald-AI/claude-code-system-prompts/blob/0dae322439915f415fa1f8194dddb5b9539ce3fe/system-prompts/system-prompt-remote-plan-mode-ultraplan.md?plain=1#L11"},
 {"action": "runInSubagent", "do": false, "label": "scoped", "url": "https://github.com/aspenkit/aspens/blob/8dde82696cdc82bc951c9f07d964ad3468f24ef0/.claude/agents/plan.md?plain=1#L132"},

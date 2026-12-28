@@ -1,6 +1,6 @@
 # claude-md-clash
 
-Finds instructions for Claude Code that ask for opposite things. Standard library only, Python 3.10+.
+Finds instructions for Claude Code that ask for opposite things. Standard library only (except the optional `--model`), Python 3.10+.
 
     pipx install git+https://github.com/muratcanozdemir/claude-code-reality-check
     claude-md-clash                 # the instruction files here
@@ -54,10 +54,19 @@ Rebuild the counts with `tools/usual.py`.
 line with a restriction it cannot encode. "0 clashes" does not mean a file is consistent. It can
 also misread a line: put `<!-- clashlint-ignore -->` on it to skip it.
 
-Real contradictions also seem rare. In 3,882 pairs of similar lines from 384 public repositories,
-where one line said "never" or "don't" and the other did not, 7 contradicted each other and 5 of
-those were planted test files. It misses reworded contradictions: on 20 handwritten ones it finds
-none. An embedding model found 15 of those 20, but on the repositories it flagged 1,002 pairs with
-5 of them right, so it was left out.
+It misses contradictions that are worded differently: two lines must ask about the same verb and
+object. Real contradictions also seem rare. On 568 public repositories, from owners not used to tune
+the model below, one AI reader judged the flagged pairs without knowing which method flagged them.
+The do-against-don't check flagged none, so this says nothing about how often it is right. `--model`
+found 1 real contradiction in 24 flags at 0.8, and none in 4 at 0.9.
+
+## Matching by meaning (experimental)
+
+    claude-md-clash --model DIR [--threshold 0.9]
+
+This also pairs a "do" line with a "don't" line that means the same thing in other words. It needs
+`torch`, `transformers` and tuned weights in `DIR`. The weights are not in this repository, and the
+GitHub Action does not offer it. Nothing is downloaded. These pairs are things to read, not findings:
+most are wrong, and they never change the exit status.
 
 Exit status: 0 no clash, 1 clash, 2 a named path is missing.
