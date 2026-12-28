@@ -2,20 +2,20 @@
  {
   "action": "runInSubagent",
   "do": {
-   "claims": 38,
-   "repos": 30,
+   "claims": 34,
+   "repos": 27,
    "reviewed": false,
-   "advice": 9,
-   "instruction": 22
+   "advice": 8,
+   "instruction": 20
   },
   "dont": {
-   "claims": 10,
-   "repos": 9,
+   "claims": 9,
+   "repos": 8,
    "reviewed": true,
    "advice": 0,
-   "instruction": 9,
+   "instruction": 8,
    "general": 1,
-   "scoped": 9,
+   "scoped": 8,
    "misread": 0,
    "generalRepos": 1,
    "examples": [
@@ -23,7 +23,7 @@
    ]
   },
   "bothSides": 0,
-  "raw": 9,
+  "raw": 8,
   "score": 1
  },
  {

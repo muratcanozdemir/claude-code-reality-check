@@ -90,7 +90,8 @@ trust the Lean compiler. Observations that cannot be proved are listed there as 
 `tools/mine.py` encodes advice from many more repositories **by rule**, into
 `evidence/mined.jsonl`; `ClaudeCode/Mined.lean` and `MinedCompare.lean` compare the distinct
 positions. Results: [`evidence/mined.md`](evidence/mined.md). In a random sample of 120 claims that
-the rules were not tuned on, 7 were misread, judged by one AI reader. `python3 tools/evaluate.py
+the rules were not tuned on, 7 were misread, judged by one AI reader. The current rules
+still read 115 of those 120, 6 of them wrongly. `python3 tools/evaluate.py
 CLONES_DIR` scores the rules on [`evidence/labels.jsonl`](evidence/labels.jsonl).
 
 ## Dashboard
