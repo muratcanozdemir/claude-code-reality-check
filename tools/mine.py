@@ -11,7 +11,7 @@ CAP = 5000
 PER_REPO_POSITION = 10
 root = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(root))
-from clashlint.rules import RULES, clean, encode, sentences
+from clashlint.rules import RULES, clean, encode, prose, sentences
 
 SKIP_PATH = re.compile(
     r"(^|/)(\.github|node_modules|vendor|fixtures?|tests?|changelog|translations?|i18n|locales?|zh|ja|ko|fr|es|de|pt|research|"
@@ -53,14 +53,10 @@ def scan(d):
         rel = f.relative_to(d).as_posix()
         if f.is_symlink() or not f.is_file() or SKIP_PATH.search(rel) or f.stat().st_size > 300_000:
             continue
-        fenced = False
         text = f.read_text(errors="replace")
         kind = "instruction" if INSTRUCTION.search(rel) or ADDRESSES_AGENT.search(text[:3000]) else "advice"
-        for n, line in enumerate(text.split("\n"), 1):
-            if line.lstrip().startswith(("```", "~~~")):
-                fenced = not fenced
-                continue
-            if fenced or len(line) > 1000 or line.lstrip().startswith(("#", "<", "!")):
+        for n, line, inverted, _ in prose(text):
+            if inverted:
                 continue
             for sentence in sentences(line):
                 if not ANY.match(sentence):

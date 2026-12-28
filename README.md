@@ -75,8 +75,8 @@ through a shared action.
 
 ## Contested practices
 
-`python3 tools/contested.py` ranks the four practices that mined claims take both sides of, after
-reading the lines behind them. Most of the apparent dispute does not survive that.
+`python3 tools/contested.py` ranks the practices that mined claims take both sides of, after
+reading the lines behind them. Little of the apparent dispute survives that.
 Results: [`evidence/contested.md`](evidence/contested.md).
 
 ## The signature
@@ -89,8 +89,9 @@ trust the Lean compiler. Observations that cannot be proved are listed there as 
 
 `tools/mine.py` encodes advice from many more repositories **by rule**, into
 `evidence/mined.jsonl`; `ClaudeCode/Mined.lean` and `MinedCompare.lean` compare the distinct
-positions. Results: [`evidence/mined.md`](evidence/mined.md). In a random sample of 100, four
-were clearly misread (one rule responsible for two was then removed), judged by one reader.
+positions. Results: [`evidence/mined.md`](evidence/mined.md). In a random sample of 120 claims that
+the rules were not tuned on, 7 were misread, judged by one AI reader. `python3 tools/evaluate.py
+CLONES_DIR` scores the rules on [`evidence/labels.jsonl`](evidence/labels.jsonl).
 
 ## Dashboard
 

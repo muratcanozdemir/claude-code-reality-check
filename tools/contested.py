@@ -71,12 +71,11 @@ for r in rows:
             links = ", ".join(f"[{u.split('/')[3]}]({u})" for u in s["examples"]) or "none"
             md.append(f"| {words(r['action'])} | {name} | {s['claims']} | {s['general']} | {s['scoped']} | {s['misread']} | {links} |")
 md += ["", "## Reading", "",
-       "- **run in subagent**: the general \"don't\" lines limit delegation to work that is worth it. "
-       "None says never to use subagents, so the disagreement is about where the line is.",
-       "- **skip permissions**: the one practice where general advice says both \"do\" and \"don't\", mostly under different conditions "
-       "(automation and headless runs against shared environments).",
-       "- **parallel agents**: every \"don't\" line is about particular work, such as dependent tasks or rate-limited calls. No general dispute.",
-       "- **written spec**: both \"don't\" lines are misreadings. No dispute.",
+       "- **run in subagent**: the general \"don't\" line limits delegation to work that is worth it, "
+       "so the disagreement is about where the line is.",
+       "- **parallel agents**: every \"don't\" line is about particular work. No general dispute.",
+       "- **skip permissions** and **written spec** are no longer matched both ways. The rules now drop a line "
+       "whose restriction they cannot encode, so conditional disagreements there are not counted.",
        "", "Counts come from a narrow rule-based miner, so they show what it matched, not how common a view is.", ""]
 (root / "evidence/contested.md").write_text("\n".join(md))
 for r in rows:
