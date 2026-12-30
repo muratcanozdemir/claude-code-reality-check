@@ -1,5 +1,5 @@
 name: CLAUDE.md clash check
-description: Flag instructions in CLAUDE.md and AGENTS.md that ask for opposite things
+description: Catch a few kinds of direct conflict in CLAUDE.md and AGENTS.md
 inputs:
   paths:
     description: Files or directories to check, one per line. Default is the instruction files at the repository root.
