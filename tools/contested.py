@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rank the practices that mined claims take both sides of.
 
-Writes evidence/contested.md and evidence/contested.json. A practice is contested as far as
+Writes evidence/contested.json. A practice is contested as far as
 its smaller side has support, so the score is the number of repositories on that side.
 evidence/contested_review.json labels claims read one by one:
   general  advice about how to work (it may carry a condition)
@@ -55,28 +55,5 @@ rows.sort(key=lambda r: (-r["score"], -r["raw"], r["action"]))
 def cell(s):
     return f"{s['repos']} → {s['generalRepos']}" if s["reviewed"] else f"{s['repos']} (not reviewed)"
 
-md = ["# Contested practices", "",
-      f"Of the things the {len(claims)} mined claims ask for, {len(rows)} are asked both ways. "
-      "Ranked by the repositories giving general advice on the smaller side.", "",
-      "Each cell is repositories matched by rule → repositories left after reading the lines. "
-      "The labels are in [`contested_review.json`](contested_review.json): one reader (an AI model), not checked by a second.", "",
-      "| Rank | Practice | Do | Don't | Smaller side, before → after |", "|---|---|---|---|---|"]
-md += [f"| {i} | {words(r['action'])} | {cell(r['do'])} | {cell(r['dont'])} | {r['raw']} → {r['score']} |"
-       for i, r in enumerate(rows, 1)]
-md += ["", "## What the claims on each side turned out to be", "",
-       "| Practice | Side | Claims | General | Scoped | Misread | Examples of general |", "|---|---|---|---|---|---|---|"]
-for r in rows:
-    for name, s in (("do", r["do"]), ("don't", r["dont"])):
-        if s["reviewed"]:
-            links = ", ".join(f"[{u.split('/')[3]}]({u})" for u in s["examples"]) or "none"
-            md.append(f"| {words(r['action'])} | {name} | {s['claims']} | {s['general']} | {s['scoped']} | {s['misread']} | {links} |")
-md += ["", "## Reading", "",
-       "- **run in subagent**: the general \"don't\" line limits delegation to work that is worth it, "
-       "so the disagreement is about where the line is.",
-       "- **parallel agents**: every \"don't\" line is about particular work. No general dispute.",
-       "- **skip permissions** and **written spec** are no longer matched both ways. The rules now drop a line "
-       "whose restriction they cannot encode, so conditional disagreements there are not counted.",
-       "", "Counts come from a narrow rule-based miner, so they show what it matched, not how common a view is.", ""]
-(root / "evidence/contested.md").write_text("\n".join(md))
 for r in rows:
     print(r["action"], cell(r["do"]), "|", cell(r["dont"]), "| score", r["score"])
