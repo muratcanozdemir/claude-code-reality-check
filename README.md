@@ -1,6 +1,6 @@
 # Claude Code reality check
 
-**[Interactive dashboard](https://muratcanozdemir.github.io/claude-code-reality-check/)** · **[Book](https://muratcanozdemir.github.io/claude-code-reality-check/book/)**
+**[Interactive dashboard](https://muratcanozdemir.github.io/claude-code-reality-check/)** · **[Book](https://muratcanozdemir.github.io/claude-code-reality-check/book/)** · [more projects by Murat Can Ozdemir](https://muratcanozdemir.github.io/)
 
 ## Check your own CLAUDE.md
 
