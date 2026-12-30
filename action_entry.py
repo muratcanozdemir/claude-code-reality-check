@@ -6,4 +6,4 @@ from clashlint.lint import main
 
 paths = [p.strip() for p in os.environ.get("CLASH_PATHS", "").splitlines() if p.strip()]
 flags = [] if os.environ.get("CLASH_FAIL", "true").lower() == "true" else ["--no-fail"]
-sys.exit(main(["--format", "github", *flags, "--", *paths]))
+sys.exit(main(["--format", "github", "--no-user", *flags, "--", *paths]))

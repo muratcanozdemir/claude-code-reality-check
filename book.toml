@@ -1,0 +1,11 @@
+[book]
+title = "Claude Code reality check"
+description = "What a check of Claude Code advice for contradictions found"
+authors = ["Murat Can Ozdemir"]
+language = "en"
+src = "doc"
+
+[output.html]
+site-url = "/claude-code-reality-check/book/"
+git-repository-url = "https://github.com/muratcanozdemir/claude-code-reality-check"
+edit-url-template = "https://github.com/muratcanozdemir/claude-code-reality-check/edit/main/{path}"
